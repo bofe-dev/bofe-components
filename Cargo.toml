@@ -1,0 +1,10 @@
+[package]
+name = "bofe-components"
+version = "0.0.0-alpha.0"
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+leptos = { version = "0.8", default-features = false }
+strum = { version = "0.28", features = ["derive"] }

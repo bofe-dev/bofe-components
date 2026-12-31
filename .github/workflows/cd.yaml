@@ -1,0 +1,22 @@
+name: CD
+
+on:
+    push:
+        tags:
+            - "v*"
+
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        needs: build_pages
+        runs-on: ubuntu-26.04
+        steps:
+            - uses: actions/checkout@v7
+            - uses: softprops/action-gh-release@v3
+              with:
+                  generate_release_notes: true
+                  prerelease: ${{ contains(github.ref_name, '-alpha') }}
