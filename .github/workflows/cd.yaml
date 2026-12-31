@@ -12,7 +12,6 @@ permissions:
 
 jobs:
     release:
-        needs: build_pages
         runs-on: ubuntu-26.04
         steps:
             - uses: actions/checkout@v7
