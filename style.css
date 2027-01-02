@@ -28,6 +28,7 @@
 @source inline("btn{,-{outline,sm,square}}");
 @source inline("dropdown{,-{content,end}}");
 @source inline("menu{,-horizontal}");
+@source inline("menubar");
 
 @utility btn {
     @apply uppercase;
@@ -49,6 +50,10 @@
     @apply bg-base-200 rounded-box;
 
     &:has(.menu-horizontal) {
-        @apply w-full mb-5;
+        @apply mb-5;
+    }
+
+    .menu-horizontal {
+        @apply w-full;
     }
 }
