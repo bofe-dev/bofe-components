@@ -9,6 +9,7 @@ pub fn Btn(
     #[prop(optional)] size: Option<Size>,
     #[prop(optional)] style: Option<Style>,
     #[prop(optional)] class: &'static str,
+    #[prop(into, optional)] disabled: Signal<bool>,
     children: Children,
     #[prop(into, optional)] on_click: Option<Callback<MouseEvent>>,
 ) -> impl IntoView {
@@ -24,6 +25,7 @@ pub fn Btn(
         <button
             class=format!("btn {modifiers} {size} {style} {class}")
             role="button"
+            disabled=disabled
             on:click=move |event| {
                 if let Some(on_click) = on_click {
                     on_click.run(event);
