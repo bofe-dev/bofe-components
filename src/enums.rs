@@ -6,6 +6,12 @@ pub enum Alignment {
 
 #[derive(strum::Display)]
 #[strum(serialize_all = "lowercase")]
+pub enum Direction {
+    Horizontal,
+}
+
+#[derive(strum::Display)]
+#[strum(serialize_all = "lowercase")]
 pub enum Modifier {
     Square,
 }
